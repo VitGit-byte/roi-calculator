@@ -43,6 +43,18 @@ function InputForm({ values, onChange }) {
         />
       </div>
       <div className="field">
+        <label htmlFor="revenuePoints">Revenue Sharing Points (%)</label>
+        <input
+          id="revenuePoints"
+          name="revenuePoints"
+          type="number"
+          min="0"
+          step="0.5"
+          value={values.revenuePoints}
+          onChange={handle}
+        />
+      </div>
+      <div className="field">
         <label htmlFor="monthlyCosts">Monthly Operating Costs ($)</label>
         <input
           id="monthlyCosts"

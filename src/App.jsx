@@ -9,6 +9,7 @@ const DEFAULT = {
   initialInvestment: 100000,
   apr: 13,
   points: 2,
+  revenuePoints: 0,
   monthlyCosts: 0,
   period: 24,
 }
@@ -20,6 +21,7 @@ function App() {
     initialInvestment: Number(values.initialInvestment) || 0,
     apr: Number(values.apr) || 0,
     points: Number(values.points) || 0,
+    revenuePoints: Number(values.revenuePoints) || 0,
     monthlyCosts: Number(values.monthlyCosts) || 0,
     period: values.period,
   }

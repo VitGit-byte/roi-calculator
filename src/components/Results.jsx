@@ -2,7 +2,7 @@ function fmt(n) {
   return '$' + Math.round(n).toLocaleString('en-US')
 }
 
-function Results({ effectiveLoan, pointsAmount, monthlyRevenue, monthlyNetProfit, totalNetProfit, roiPercent, paybackPeriod }) {
+function Results({ effectiveLoan, pointsAmount, revenueShareAmount, monthlyRevenue, monthlyNetProfit, totalNetProfit, roiPercent, paybackPeriod }) {
   return (
     <div className="card">
       <h2>Results</h2>
@@ -14,6 +14,10 @@ function Results({ effectiveLoan, pointsAmount, monthlyRevenue, monthlyNetProfit
         <div className="result-item">
           <span className="result-label">Points Collected</span>
           <span className="result-value">{fmt(pointsAmount)}</span>
+        </div>
+        <div className="result-item">
+          <span className="result-label">Revenue Share (at Return)</span>
+          <span className="result-value">{fmt(revenueShareAmount)}</span>
         </div>
         <div className="result-item">
           <span className="result-label">Monthly Revenue</span>
