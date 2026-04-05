@@ -1,7 +1,15 @@
-function InputForm({ values, onChange }) {
+function InputForm({ values, onChange, earlyReturn, onEarlyReturnChange }) {
   function handle(e) {
     const { name, value } = e.target
     onChange({ ...values, [name]: name === 'period' ? Number(value) : value })
+  }
+
+  function handleEarly(e) {
+    const { name, value, type, checked } = e.target
+    onEarlyReturnChange({
+      ...earlyReturn,
+      [name]: type === 'checkbox' ? checked : value,
+    })
   }
 
   return (
@@ -74,6 +82,46 @@ function InputForm({ values, onChange }) {
           <option value={24}>24 months</option>
           <option value={36}>36 months</option>
         </select>
+      </div>
+
+      <div className="early-return-section">
+        <label className="early-return-toggle">
+          <input
+            type="checkbox"
+            name="enabled"
+            checked={earlyReturn.enabled}
+            onChange={handleEarly}
+          />
+          <span>Enable Early Partial Return</span>
+        </label>
+
+        {earlyReturn.enabled && (
+          <div className="early-return-fields">
+            <div className="field">
+              <label htmlFor="earlyAmount">Partial Return Amount ($)</label>
+              <input
+                id="earlyAmount"
+                name="amount"
+                type="number"
+                min="0"
+                value={earlyReturn.amount}
+                onChange={handleEarly}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="earlyMonth">Return at Month #</label>
+              <input
+                id="earlyMonth"
+                name="month"
+                type="number"
+                min="1"
+                max={values.period - 1}
+                value={earlyReturn.month}
+                onChange={handleEarly}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )

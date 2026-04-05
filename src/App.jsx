@@ -2,6 +2,7 @@ import { useState } from 'react'
 import InputForm from './components/InputForm'
 import Results from './components/Results'
 import CashFlowChart from './components/CashFlowChart'
+import MonthlyTable from './components/MonthlyTable'
 import { calculateROI } from './utils/calculations'
 import './App.css'
 
@@ -14,8 +15,15 @@ const DEFAULT = {
   period: 24,
 }
 
+const DEFAULT_EARLY_RETURN = {
+  enabled: false,
+  amount: 20000,
+  month: 6,
+}
+
 function App() {
   const [values, setValues] = useState(DEFAULT)
+  const [earlyReturn, setEarlyReturn] = useState(DEFAULT_EARLY_RETURN)
 
   const inputs = {
     initialInvestment: Number(values.initialInvestment) || 0,
@@ -24,9 +32,10 @@ function App() {
     revenuePoints: Number(values.revenuePoints) || 0,
     monthlyCosts: Number(values.monthlyCosts) || 0,
     period: values.period,
+    earlyReturn,
   }
 
-  const result = calculateROI(inputs)
+  const { base, early } = calculateROI(inputs)
 
   return (
     <div className="app">
@@ -36,11 +45,17 @@ function App() {
       </header>
       <main className="app-layout">
         <div className="col-left">
-          <InputForm values={values} onChange={setValues} />
+          <InputForm
+            values={values}
+            onChange={setValues}
+            earlyReturn={earlyReturn}
+            onEarlyReturnChange={setEarlyReturn}
+          />
         </div>
         <div className="col-right">
-          <Results {...result} />
-          <CashFlowChart data={result.cashFlowData} />
+          <Results base={base} early={early} />
+          <CashFlowChart base={base.cashFlowData} early={early?.cashFlowData ?? null} />
+          <MonthlyTable base={base.cashFlowData} early={early?.cashFlowData ?? null} />
         </div>
       </main>
     </div>

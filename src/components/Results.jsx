@@ -2,45 +2,71 @@ function fmt(n) {
   return '$' + Math.round(n).toLocaleString('en-US')
 }
 
-function Results({ effectiveLoan, pointsAmount, revenueShareAmount, monthlyRevenue, monthlyNetProfit, totalNetProfit, roiPercent, paybackPeriod }) {
+function ScenarioColumn({ label, data, highlight }) {
+  return (
+    <div className={`scenario-col${highlight ? ' scenario-col--highlight' : ''}`}>
+      <div className="scenario-col-label">{label}</div>
+      <div className="result-row">
+        <span className="result-value">{fmt(data.effectiveLoan)}</span>
+      </div>
+      <div className="result-row">
+        <span className="result-value">{fmt(data.pointsAmount)}</span>
+      </div>
+      <div className="result-row">
+        <span className="result-value">{fmt(data.revenueShareAmount)}</span>
+      </div>
+      <div className="result-row">
+        <span className="result-value">
+          {fmt(data.monthlyRevenue)}
+          {data.monthlyRevenueAfter !== null && (
+            <span className="result-value-after"> → {fmt(data.monthlyRevenueAfter)}</span>
+          )}
+        </span>
+      </div>
+      <div className="result-row">
+        <span className="result-value">{fmt(data.monthlyNetProfit)}</span>
+      </div>
+      <div className="result-row result-row--highlight">
+        <span className="result-value result-value--accent">{data.roiPercent.toFixed(1)}%</span>
+      </div>
+      <div className="result-row">
+        <span className="result-value">{fmt(data.totalNetProfit)}</span>
+      </div>
+      <div className="result-row">
+        <span className="result-value">
+          {data.paybackPeriod !== null ? `${data.paybackPeriod} mo` : 'Never'}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const METRICS = [
+  'Effective Loan',
+  'Points Collected',
+  'Revenue Share',
+  'Monthly Revenue',
+  'Monthly Net Profit',
+  'ROI',
+  'Total Net Profit',
+  'Payback Period',
+]
+
+function Results({ base, early }) {
   return (
     <div className="card">
       <h2>Results</h2>
-      <div className="results-grid">
-        <div className="result-item">
-          <span className="result-label">Effective Loan (Cash Out)</span>
-          <span className="result-value">{fmt(effectiveLoan)}</span>
+      <div className="results-table">
+        <div className="results-labels">
+          <div className="scenario-col-label">&nbsp;</div>
+          {METRICS.map((m, i) => (
+            <div key={i} className={`result-row result-label${m === 'ROI' ? ' result-row--highlight' : ''}`}>
+              {m}
+            </div>
+          ))}
         </div>
-        <div className="result-item">
-          <span className="result-label">Points Collected</span>
-          <span className="result-value">{fmt(pointsAmount)}</span>
-        </div>
-        <div className="result-item">
-          <span className="result-label">Revenue Share (at Return)</span>
-          <span className="result-value">{fmt(revenueShareAmount)}</span>
-        </div>
-        <div className="result-item">
-          <span className="result-label">Monthly Revenue</span>
-          <span className="result-value">{fmt(monthlyRevenue)}</span>
-        </div>
-        <div className="result-item">
-          <span className="result-label">Monthly Net Profit</span>
-          <span className="result-value">{fmt(monthlyNetProfit)}</span>
-        </div>
-        <div className="result-item highlight">
-          <span className="result-label">ROI</span>
-          <span className="result-value">{roiPercent.toFixed(1)}%</span>
-        </div>
-        <div className="result-item">
-          <span className="result-label">Total Net Profit</span>
-          <span className="result-value">{fmt(totalNetProfit)}</span>
-        </div>
-        <div className="result-item">
-          <span className="result-label">Payback Period</span>
-          <span className="result-value">
-            {paybackPeriod !== null ? `${paybackPeriod} months` : 'Never'}
-          </span>
-        </div>
+        <ScenarioColumn label="Base" data={base} />
+        {early && <ScenarioColumn label="Early Return" data={early} highlight />}
       </div>
     </div>
   )

@@ -6,6 +6,7 @@ import {
   CartesianGrid,
   Tooltip,
   ReferenceLine,
+  Legend,
   ResponsiveContainer,
 } from 'recharts'
 
@@ -14,7 +15,13 @@ function formatY(value) {
   return '$' + value
 }
 
-function CashFlowChart({ data }) {
+function CashFlowChart({ base, early }) {
+  const data = base.map((d, i) => ({
+    month: d.month,
+    Base: d.value,
+    ...(early ? { 'Early Return': early[i].value } : {}),
+  }))
+
   return (
     <div className="card">
       <h2>Cumulative Cash Flow</h2>
@@ -28,18 +35,30 @@ function CashFlowChart({ data }) {
           />
           <YAxis tickFormatter={formatY} tick={{ fontSize: 12 }} width={60} />
           <Tooltip
-            formatter={(value) => ['$' + value.toLocaleString('en-US'), 'Cash Flow']}
+            formatter={(value, name) => ['$' + value.toLocaleString('en-US'), name]}
             labelFormatter={(label) => `Month ${label}`}
           />
-          <ReferenceLine y={0} stroke="#9ca3af" strokeDasharray="6 3" label={{ value: 'Break-even', fontSize: 11, fill: '#6b7280' }} />
+          <Legend verticalAlign="top" height={28} />
+          <ReferenceLine y={0} stroke="#9ca3af" strokeDasharray="6 3" />
           <Line
             type="monotone"
-            dataKey="value"
+            dataKey="Base"
             stroke="#2563eb"
             strokeWidth={2.5}
             dot={false}
             activeDot={{ r: 5 }}
           />
+          {early && (
+            <Line
+              type="monotone"
+              dataKey="Early Return"
+              stroke="#16a34a"
+              strokeWidth={2.5}
+              strokeDasharray="6 3"
+              dot={false}
+              activeDot={{ r: 5 }}
+            />
+          )}
         </LineChart>
       </ResponsiveContainer>
     </div>
