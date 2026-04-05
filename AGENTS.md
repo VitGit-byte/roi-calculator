@@ -7,7 +7,6 @@ The user is a non-technical person with no programming experience.
 - Never ask the user to manually edit code or configuration files
 - If something breaks, fix it yourself — do not ask the user to debug
 - After each change, tell the user how to see the result (e.g., "open your browser")
-- Prefer simple, working solutions over clever or complex ones
 - When asking questions in planning mode, use non-technical language
 
 ## Project: Business ROI Calculator
@@ -53,13 +52,14 @@ roi-calculator/
 ### Input Fields
 
 1. **Initial Investment** — number input, default 100000, label "Initial Investment ($)"
-2. **Monthly Revenue** — number input, default 15000, label "Expected Monthly Revenue ($)"
-3. **Monthly Costs** — number input, default 5000, label "Monthly Operating Costs ($)"
-4. **Time Period** — dropdown select: 12 / 24 / 36 months, label "Calculation Period (months)"
+2. Annual Percentage Rate, number input, default 13, label "APR"
+3. **Monthly Costs** — number input, default 0, label "Monthly Operating Costs ($)"
+4. **Time Period** — dropdown select: 6 /12 / 18/ 24 / 36 months, label "Calculation Period (months)"
 
 ### Calculations (utils/calculations.js)
 
-- **Monthly Net Profit** = Monthly Revenue − Monthly Costs
+- **Monthly Revenue** — Use Initial Investment and APR values to calculate the Monthly Revenue as a monthly loan payment with defined 
+- Monthly Net Profit = Monthly Revenue − Monthly Costs
 - **Cumulative Cash Flow for month N** = (Monthly Net Profit × N) − Initial Investment
 - **Payback Period** = ceil(Initial Investment / Monthly Net Profit) months. If Monthly Net Profit ≤ 0, show "Never"
 - **Total Net Profit** = (Monthly Net Profit × Period) − Initial Investment
